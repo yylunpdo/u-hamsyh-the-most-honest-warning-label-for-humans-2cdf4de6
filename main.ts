@@ -6,11 +6,22 @@
 //
 // Node/TypeScript standard library only, zero npm dependencies.
 
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY =
   "WARNING: Runs on coffee, overthinks everything, and will say 'I'm fine' while visibly falling apart.";
+
+// Gate (make.fun): 1–180 characters, one line, at most 25 words.
+const ENTRY_WORDS = ENTRY.split(/\s+/).filter(Boolean).length;
+if (
+  ENTRY.length < 1 ||
+  ENTRY.length > 180 ||
+  ENTRY.includes("\n") ||
+  ENTRY_WORDS > 25
+) {
+  throw new Error("entry violates the bounty gate");
+}
 
 function main(): void {
   // Output dir comes from the environment, never from process.cwd():
@@ -24,6 +35,12 @@ function main(): void {
   }
 
   writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf-8");
+
+  // Readback verify: what landed on disk must be byte-identical to ENTRY.
+  const written = readFileSync(join(outDir, "entry.txt"), "utf-8");
+  if (written !== ENTRY) {
+    throw new Error("entry.txt readback mismatch");
+  }
 }
 
 main();
