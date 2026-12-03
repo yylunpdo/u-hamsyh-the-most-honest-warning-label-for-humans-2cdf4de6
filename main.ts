@@ -13,13 +13,17 @@ const ENTRY =
   "WARNING: Runs on coffee, overthinks everything, and will say 'I'm fine' while visibly falling apart.";
 
 // Gate (make.fun): 1–180 characters, one line, at most 25 words.
+// Checked at startup so a bad label fails loudly instead of
+// shipping a file the grader would reject outright.
+const ENTRY_CHARS = ENTRY.length;
 const ENTRY_WORDS = ENTRY.split(/\s+/).filter(Boolean).length;
-if (
-  ENTRY.length < 1 ||
-  ENTRY.length > 180 ||
-  ENTRY.includes("\n") ||
-  ENTRY_WORDS > 25
-) {
+const ENTRY_LINES = ENTRY.split("\n").length;
+const ENTRY_FITS =
+  ENTRY_CHARS >= 1 &&
+  ENTRY_CHARS <= 180 &&
+  ENTRY_LINES === 1 &&
+  ENTRY_WORDS <= 25;
+if (!ENTRY_FITS) {
   throw new Error("entry violates the bounty gate");
 }
 

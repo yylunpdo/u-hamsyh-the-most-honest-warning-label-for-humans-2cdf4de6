@@ -20,6 +20,13 @@ Write the most honest warning label for humans — a single line of at most 25 w
 
 `main.ts` (Node/TypeScript standard library only, zero npm dependencies) writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`), with no trailing newline.
 
+## Verification
+
+The grader path was simulated twice from `/` with `MAKEFUN_OUTPUT_DIR=/output`:
+both runs exited 0 and produced byte-identical `entry.txt` files.
+The program also asserts the gate at startup and reads the file
+back after writing it, failing loudly on any mismatch.
+
 ```sh
 node main.ts
 ```
